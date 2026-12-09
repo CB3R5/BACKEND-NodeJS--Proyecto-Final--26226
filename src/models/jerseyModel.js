@@ -12,3 +12,16 @@ export const getAllJerseys = async () => {
   }));
 };
 
+export const getJerseyById = async (id) => {
+    const reference = doc(db, "jerseys", id);
+    const snapshot = await getDoc(reference);
+
+    if (!snapshot.exists()) {
+        return null;
+    }
+
+    return {
+        ...snapshot.data(),
+        id: snapshot.id,
+    };
+};
