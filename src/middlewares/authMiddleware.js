@@ -7,7 +7,10 @@ export const verifyToken = (req, res, next) => {
         return res.status(401).json({ error: 'Token requerido', });
     }
 
-    const token = authorization.split(" ")[1];
+    const token = authorization.slice('Bearer '.length).trim();
+    if (!token || !process.env.JWT_SECRET) {
+        return res.status(401).json({ error: 'Token no válido o autenticación no configurada' });
+    }
 
     try {
         req.user = jwt.verify(token, process.env.JWT_SECRET);
