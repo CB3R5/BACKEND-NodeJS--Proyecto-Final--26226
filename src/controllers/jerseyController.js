@@ -1,4 +1,4 @@
-import { listJerseys, findJersey, addJersey } from '../services/jerseyService.js';
+import { listJerseys, findJersey, addJersey, removeJersey } from '../services/jerseyService.js';
 
 export const getJerseys = async (req, res) => {
     try {
@@ -47,5 +47,21 @@ export const postJersey = async (req, res) => {
         res.status(201).json(jersey);
     } catch (error) {
         res.status(500).json({ error: 'Error al crear el jersey' });
+    }
+};
+
+export const removeJerseyById = async (req, res) => {
+    try {
+        const jersey = await removeJersey(req.params.id);
+
+        if (!jersey) {
+            return res.status(404).json({ 
+                error: 'Jersey no encontrado', 
+            });
+        }
+
+        res.json({ message: 'Jersey eliminado correctamente',jersey, });
+    } catch (error) {
+        res.status(500).json({ error: 'Error al eliminar el jersey' });
     }
 };
