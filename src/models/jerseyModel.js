@@ -1,4 +1,4 @@
-import { collection, getDocs, doc, getDoc } from "firebase/firestore";
+import { collection, getDocs, doc, getDoc, addDoc } from "firebase/firestore";
 import { db } from "../config/firebase.js";
 
 const jerseyCollection = collection(db, "jerseys");
@@ -25,3 +25,12 @@ export const getJerseyById = async (id) => {
         id: snapshot.id,
     };
 };
+
+export const createJersey = async (data) => {  
+    const referencre = await addDoc(jerseyCollection, data);
+
+    return {
+        ...data,
+        id: referencre.id,
+    };
+}

@@ -1,4 +1,4 @@
-import { listJerseys, findJersey } from '../services/jerseyService.js';
+import { listJerseys, findJersey, addJersey } from '../services/jerseyService.js';
 
 export const getJerseys = async (req, res) => {
     try {
@@ -23,4 +23,29 @@ export const getJersey = async (req, res) => {
     } catch (error) {
         res.status(500).json({ error: 'Error al obtener el jersey' });
     }  
+};
+
+export const postJersey = async (req, res) => {
+    try {
+        const { name, size, color, price } = req.body ?? {};
+        
+        if (
+            typeof name !== 'string' ||
+            !name.trim() ||
+            typeof size !== 'string' ||
+            !size.trim() ||
+            typeof color !== 'string' ||
+            !color.trim() ||
+            typeof price !== 'number' ||
+            price <= 0
+        ) {
+            return res.status(400).json({ error: 'Datos inválidos para crear el jersey' });
+        }
+
+        const jersey = await addJersey({ name, size, color, price });
+
+        res.status(201).json(jersey);
+    } catch (error) {
+        res.status(500).json({ error: 'Error al crear el jersey' });
+    }
 };
