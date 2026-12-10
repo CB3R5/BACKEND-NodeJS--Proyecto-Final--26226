@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 
 import jerseyRouter from './src/routes/jerseyRouter.js';
+import authRouter from './src/routes/authRouter.js';
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/jerseys", jerseyRouter);
+app.use("/api/auth", authRouter);
 
 const PORT = 3000;
 
