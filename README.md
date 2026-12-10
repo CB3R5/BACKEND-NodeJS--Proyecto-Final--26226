@@ -54,7 +54,7 @@ El servidor usa `PORT` cuando está definido y, de lo contrario, el puerto `3000
 | `FIREBASE_APP_ID` | ID de la app web de Firebase |
 | `JWT_SECRET` | Secreto largo, aleatorio y privado para firmar tokens |
 
-En Vercel, cargá estas variables en **Project → Settings → Environment Variables** para cada entorno que corresponda y volvé a desplegar. El proyecto exporta la aplicación Express para servirla desde `vercel.json`; el listener local se inicia solo fuera de producción. No subas `.env` ni compartas `JWT_SECRET`; el archivo `.env.example` solo contiene marcadores vacíos. La configuración de Firebase usada por este código corresponde al SDK web y no requiere guardar una clave privada de cuenta de servicio.
+En Vercel, cargá estas variables en **Project → Settings → Environment Variables** para cada entorno que corresponda y volvé a desplegar. El proyecto exporta la aplicación Express para que Vercel enrute las solicitudes a sus endpoints; el listener local se inicia solo fuera de producción. No agregues un rewrite general que reemplace cada URL por `/index.js`, porque Express recibiría esa ruta reescrita y respondería 404. No subas `.env` ni compartas `JWT_SECRET`; el archivo `.env.example` solo contiene marcadores vacíos. La configuración de Firebase usada por este código corresponde al SDK web y no requiere guardar una clave privada de cuenta de servicio.
 
 ## API
 
